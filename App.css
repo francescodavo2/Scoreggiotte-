@@ -1,0 +1,127 @@
+:root {
+  --dusk: #2b2140;
+  --plum: #8a4f7d;
+  --rose: #f4a6a0;
+  --peach: #ffd3b0;
+  --gas: #b7e24a;
+  --ink: #fff4ec;
+}
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font-family: "Nunito", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--dusk);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.app {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 18px calc(env(safe-area-inset-bottom, 0px) + 14px);
+  /* enrosadira: le Dolomiti che diventano rosa al tramonto */
+  background: linear-gradient(180deg, var(--dusk) 0%, var(--plum) 55%, var(--rose) 100%);
+}
+.app.intense { animation: tremor 0.9s ease-in-out infinite; }
+
+.mountains {
+  position: absolute; inset: auto 0 0 0; width: 100%; height: 34vh; pointer-events: none;
+}
+
+header { text-align: center; z-index: 1; }
+h1 {
+  font-family: "Bagel Fat One", "Nunito", sans-serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 9vw, 3rem);
+  line-height: 1.02;
+  margin: 0;
+  color: var(--peach);
+  text-shadow: 0 3px 0 #5a2f5e;
+  text-wrap: balance;
+}
+.sub { margin: 8px 0 0; font-weight: 600; opacity: .85; }
+
+.score { z-index: 1; text-align: center; width: min(100%, 420px); margin-top: 8px; }
+.num {
+  font-family: "Bagel Fat One", sans-serif;
+  font-size: clamp(5rem, 26vw, 8rem);
+  line-height: 1;
+  color: var(--gas);
+  text-shadow: 0 4px 0 #3c5a12;
+  font-variant-numeric: tabular-nums;
+  animation: pop .25s ease-out;
+}
+.unit { font-weight: 800; font-size: 1.05rem; }
+.rank { margin-top: 10px; font-weight: 800; color: var(--peach); min-height: 1.5em; text-wrap: balance; }
+.bar { height: 10px; border-radius: 99px; background: rgba(43, 33, 64, .55); margin: 10px auto 6px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--gas); border-radius: 99px; transition: width .3s ease; }
+.hint { font-size: .85rem; opacity: .85; text-wrap: balance; }
+
+.stage {
+  position: relative; z-index: 1; flex: 1; width: 100%;
+  display: flex; align-items: center; justify-content: center; min-height: 220px;
+}
+.butt {
+  all: unset;
+  cursor: pointer;
+  width: min(68vw, 300px);
+  aspect-ratio: 200 / 190;
+  border-radius: 50%;
+  filter: drop-shadow(0 14px 0 rgba(43, 33, 64, .45));
+  position: relative; z-index: 2;
+}
+.butt:focus-visible { outline: 4px solid var(--gas); outline-offset: 6px; }
+.butt:active { transform: scale(.95); }
+.butt svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.boing { animation: boing .55s cubic-bezier(.2, 1.6, .4, 1); transform-origin: 50% 90%; }
+
+.puff {
+  position: absolute; z-index: 1; left: 50%; bottom: 38%;
+  width: var(--s); height: var(--s); margin-left: calc(var(--s) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(204, 240, 110, .9) 0%, rgba(150, 200, 60, .55) 55%, transparent 72%);
+  filter: blur(6px);
+  pointer-events: none;
+  animation: puff 1.5s ease-out forwards;
+}
+
+footer { z-index: 1; text-align: center; }
+.tap { margin: 0 0 6px; font-weight: 800; font-size: 1.1rem; animation: nudge 1.6s ease-in-out infinite; }
+.reset { all: unset; cursor: pointer; font-size: .75rem; opacity: .6; padding: 10px; text-decoration: underline; }
+.reset:focus-visible { outline: 2px solid var(--gas); }
+
+@keyframes boing {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.18, .78) rotate(-3deg); }
+  55% { transform: scale(.9, 1.12) rotate(3deg); }
+  100% { transform: scale(1); }
+}
+@keyframes puff {
+  0% { transform: translate(var(--x), 0) scale(.3); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(calc(var(--x) + var(--d)), -230px) scale(2.4); opacity: 0; }
+}
+@keyframes pop { 0% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes tremor {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(1px, -1px); }
+  75% { transform: translate(-1px, 1px); }
+}
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .app.intense, .tap, .num { animation: none; }
+  .boing { animation-duration: .01s; }
+}
+@media (max-height: 640px) {
+  .butt { width: min(46vw, 220px); }
+  .num { font-size: 4.2rem; }
+}
